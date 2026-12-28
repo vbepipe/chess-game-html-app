@@ -1,3 +1,5 @@
+<img src="https://github.com/vbepipe/chess-game-html-app/blob/main/preview.jpg" alt="Preview image" width="100%">
+
 # Understudy chess
 
 Understudy is a chess game with an AI that learns from the games it plays. It runs in a web browser from one HTML file. There is nothing to install, no account and no server.

@@ -43,11 +43,13 @@ To keep what the AI learns, open the **Learning** tab and press **Save to file**
 | Two players | Two people take turns on one screen. The AI watches and learns from the result. |
 | AI vs AI | Two AIs play each other. Each side has its own rating, style and version. You can set the speed, pause, and let the next game start by itself with colours swapped. |
 
+In You vs AI, you always play the AI's current version. AI vs AI can also use its older versions and the [head start](#the-head-start).
+
 ### The board
 
 - Move by dragging a piece, or by selecting it and then its destination. Dots mark legal moves, and dashed rings mark captures.
 - The sky shows who is ahead. Daylight means White, night means Black, and sunset means the game is level.
-- The strip under the board shows the same thing for every move so far. Select any point on it, or any move in the list, to look back.
+- The strip under the board shows the same thing for every move so far. Select any point on it, or any move in the list, to look back. The AI holds its move until you press **Back to the game**.
 - Pieces look worried when they are under threat.
 
 All the rules of chess are covered, including castling, en passant and choosing a piece when a pawn promotes. The game ends by itself on checkmate, stalemate, a position that occurs three times, 50 moves without a capture or pawn move, or too few pieces to give mate.
@@ -60,10 +62,11 @@ All the rules of chess are covered, including castling, en passant and choosing 
 | Hint | Shows a suggested move as an arrow. |
 | Flip board | Turns the board round. |
 | Offer draw | The AI considers it after 15 moves each, and accepts if it is not clearly better. In a two-player game the button is **Agree draw**. |
-| Resign | Ends the game as a loss for you, or for the side to move in a two-player game. |
+| Resign | Asks once, then ends the game as a loss for you, or for the side to move in a two-player game. |
 | Pause | Stops an AI vs AI game until you resume it. |
+| Play again | Appears when a game ends. Starts another with the same settings, from the same starting position. |
 
-An unfinished game is still there if you close the page and come back in the same browser.
+An unfinished game is still there if you close the page and come back in the same browser. If you press **New game** by mistake, choose **Go back to your unfinished game**. It stays available until you start another game.
 
 ### AI rating
 
@@ -89,9 +92,9 @@ Tick **Hide who is the AI, and guess at the end** to play a game that someone el
 | Download PGN | Saves the game as a `.pgn` file that other chess programs can open. |
 | Copy PGN | Copies the same text. |
 | Copy FEN | Copies the position on the board, including one you are looking back at. |
-| Open a game or position | Opens a pasted PGN or FEN, or a `.pgn` file. Comments and side lines are skipped, and only the first game in a file is read. |
+| Open a game or position | Opens a pasted PGN or FEN, or a `.pgn` file. Comments and side lines are skipped, and only the first game in a file is read. Only standard chess can be opened. |
 
-The PGN names the AI side and its playing style. For a hidden game that nobody has guessed yet, both names are `?` and the event line says that one side is an AI.
+The PGN names the AI side and its playing style, and marks each side as a person or a program. A game that you opened keeps its event, place, date, round and ratings when you save it again. For a hidden game that nobody has guessed yet, both names are `?` and the event line says that one side is an AI.
 
 A finished game that you open is also studied by the AI, so you can use good games to teach it.
 
@@ -111,7 +114,7 @@ A finished game that you open is also studied by the AI, so you can use good gam
 
 ### Keyboard
 
-Select the board, then use the arrow keys to move the cursor. **Enter** picks up a piece and puts it down, and **Escape** cancels. When the board is not selected, the left and right arrows step through the game.
+Select the board, then use the arrow keys to move the cursor. **Enter** picks up a piece and puts it down. **Escape** cancels, and closes the card that appears when a game ends. When the board is not selected, the left and right arrows step through the game.
 
 ## How the AI learns
 
@@ -132,13 +135,13 @@ flowchart TD
 
 1. The AI goes through every position and works out which moves were mistakes.
 2. It remembers those positions. If it reaches one again, it tends to avoid what went badly last time.
-3. It runs one round of practice in the background, usually in a minute or two.
+3. It runs one round of practice in the background, usually in a minute or two. To end it early, press **Stop studying the last game** in the Learning tab.
 
 Games with fewer than 10 moves in total, counting both sides, are skipped. Games with people count five times as much as practice games, and AI vs AI games count twice as much.
 
 ### Training
 
-Press **Start training** in the Learning tab to repeat the loop until you stop it. Each round has four steps:
+Press **Start training** in the Learning tab to repeat the loop until you stop it. If you stop in the middle of a round, the practice games already played are used in the next one, as long as the page stays open. Each round has four steps:
 
 1. **Practise.** The AI plays 200 quick games against itself and its older versions (120 after a real game). Some start from positions in your own games.
 2. **Study.** Two students learn from the same games. One uses the current study settings, and the other uses slightly changed ones.
@@ -153,7 +156,7 @@ The AI adjusts 440 numbers that decide how it judges a position. That is 220 ide
 
 ### Versions
 
-Every version that wins its place is kept, up to 40. You can go back to any of them, or let them play each other in AI vs AI.
+The original and the latest 39 versions that won their place are kept. You can go back to any of them, or let them play each other in AI vs AI.
 
 ### The head start
 
@@ -161,7 +164,7 @@ A new AI knows only what each piece is worth. If you want a stronger opponent at
 
 ### What to expect
 
-- In a browser test, about 3½ minutes of training raised the estimated best rating from 1540 to 1910.
+- In two browser tests, about four minutes of training raised the estimated best rating from 1540 to 1910 and to 2020.
 - Progress slows down and then levels off. In the longest training run it stopped improving at about 2270.
 - Learning changes how the AI judges positions. It doesn't rewrite its own program.
 
@@ -174,7 +177,7 @@ The Learning tab saves everything the AI has learned as `understudy-learning.jso
 | Chrome and Edge | Save once and choose a place. The file then updates by itself after every game and training round, until you close the page. Next time, use **Load from file** to connect it again. |
 | Firefox and Safari | Each save is a normal download. Save again after new games, and use **Load from file** to bring it back. |
 
-The browser also keeps its own copy, so learning usually survives without a file. Clearing the browser's data deletes that copy, so keep a file if the learning matters to you.
+The browser also keeps its own copy, so learning usually survives without a file. Clearing the browser's data deletes that copy, so keep a file if the learning matters to you. If the game is open in two tabs, let only one of them learn at a time. Otherwise the last to finish overwrites the other's copy.
 
 A loaded file is checked first. If it was edited or damaged, the app says so and asks before using the parts that still make sense.
 
@@ -263,8 +266,7 @@ Ratings were measured by playing against Stockfish 16, limited to a set rating w
 
 The ± figures are 95% margins of error. The last two rows disagree, which shows how much small samples vary. Expect a rating to be right to within 100 to 200 points.
 
-
-- That option starts at 1320, so ratings below about 1300 are rougher estimates.
+- `UCI_Elo` starts at 1320, so ratings below about 1300 are rougher estimates.
 - This is not the scale that Lichess, Chess.com or FIDE uses. As a rough guide, playing like a person at 800 makes big mistakes about as often as Lichess players rated 950 to 1350.
 - The rating of a version you train yourself is estimated from its wins over earlier versions.
 - Full strength means looking at 250,000 positions for each move. That number is fixed, so a faster computer makes the AI quicker, not stronger. On a very slow device, an 8-second limit per move can make it weaker.
@@ -278,7 +280,9 @@ The ± figures are 95% margins of error. The last two rows disagree, which shows
 | Firefox 155 | Yes | Save each time |
 | Safari | Tested in WebKit 26.6, the engine Safari uses | Save each time |
 
-The layout adapts to phones and tablets. This was tested with simulated screens and touch, not on real devices.
+The layout adapts to phones and tablets, upright or sideways. This was tested with simulated screens and touch, not on real devices.
+
+Some websites block background work in pages they host. The game still runs there, but it practises only when you press **Start training**.
 
 Everything runs on your device. The page makes no network requests, and your games and learning file are never sent anywhere.
 
@@ -287,7 +291,7 @@ Everything runs on your device. The page makes no network requests, and your gam
 1. Put `index.html` and `README.md` in the top folder of a public repository.
 2. Open **Settings**, then **Pages**.
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-4. Choose your main branch and the **/ (root)** folder, then press **Save**.
+4. Choose your main branch and the **/(root)** folder, then press **Save**.
 
 After a short wait, the game is at `https://<your-username>.github.io/<repository-name>/`.
 
@@ -295,7 +299,7 @@ Each visitor gets their own AI, which learns only in their browser.
 
 ## Inside the file
 
-`index.html` is about 330 KB and is not minified. There is no build step: edit the file, then reload the page.
+`index.html` is about 345 KB and is not minified. There is no build step: edit the file, then reload the page. To inspect a running game, type `UNDERSTUDY` in the browser's console. For example, `UNDERSTUDY.pgn()` returns the game so far.
 
 | Part | Search for | What it does |
 |---|---|---|
@@ -314,7 +318,7 @@ Each visitor gets their own AI, which learns only in their browser.
 | To change | Edit |
 |---|---|
 | What the puppet says | `LINES` |
-| Colours of the panel | `:root` at the top of the styles |
+| Colours of the panel | `:root` in the styles |
 | Colours of the sky | `SKY` |
 | Colours of the board | `paintBase` in `class Stage` |
 | How long a round of training is | `practiceGames` and `maxPairs` in `startTraining` |
@@ -325,9 +329,10 @@ If you change `ChessEngine` so that it judges positions differently, the measure
 ### How it was tested
 
 - Legal moves were counted in six standard test positions, and every count matched the published numbers.
-- 150 random games (about 40,000 moves) were replayed in the python-chess library. Notation, positions and results agreed every time.
-- Exported PGN files were read back by the same library without errors.
-- Full games, learning, saving and loading were run in Chrome, Firefox and WebKit.
+- 700 random games (about 128,000 moves) were replayed in the python-chess library. Legal moves, notation, positions and results agreed every time.
+- More than 130 checks of the features described here were run in Chrome, Firefox and WebKit. They cover full games, learning, saving and loading, and exported PGN files read back by python-chess.
+- A script made moves and pressed buttons at random, about 6,000 times in the three browsers. Meanwhile it checked, 25 times a second, that the board, the move list and the saved game agreed.
+- The screens were checked with the axe accessibility tool, which found no problems.
 
 The scripts used for testing, training and measuring are not part of this repository.
 
@@ -341,9 +346,10 @@ The scripts used for testing, training and measuring are not part of this reposi
 | There is no sound | Browsers allow sound only after you click something on the page. Then check the speaker button. |
 | The computer is busy after a game | The AI is practising. You can turn that off in Settings. |
 | The AI takes a long time to move | Set **Thinking time** to short pauses. |
+| The AI does not move | It waits while you look back at earlier moves. Press **Back to the game**. |
 
 ## Credits and licences
 
-- **Typefaces:** [Caprasimo](https://github.com/docrepair-fonts/caprasimo-fonts) and [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans), both under the [SIL Open Font License 1.1](https://scripts.sil.org/OFL). They are embedded in `index.html`.
+- **Typefaces:** [Caprasimo](https://github.com/docrepair-fonts/caprasimo-fonts) and [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans), both under the [SIL Open Font License 1.1](https://openfontlicense.org). They are embedded in `index.html`, with the licence at the end of the file.
 - **Human games:** [Lichess open database](https://database.lichess.org), released under Creative Commons CC0. The app contains statistics worked out from these games, and no games or player names.
 - **Stockfish 16** was used only to measure ratings. None of it is included.

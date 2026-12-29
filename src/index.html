@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Understudy chess: a chess game with an AI that learns. One file, no server, no network requests.
+
+  This file is built from the sources in the src/ folder of the project. Change those, not this file.
+
+  Third-party material inside this file
+  - Caprasimo typeface. Copyright 2023 The Caprasimo Project Authors (https://github.com/docrepair-fonts/caprasimo-fonts).
+  - Alegreya Sans typeface. Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans).
+    Both are cut down to the letters this page needs, and licensed under the SIL Open Font License, Version 1.1.
+    The licence is copied at the end of this file, and is also at https://openfontlicense.org
+  - HUMAN and HBOOK (how people choose moves, and what they open with) were worked out from the Lichess open database,
+    January 2020, https://database.lichess.org, released under Creative Commons CC0.
+-->
+<head>
+<meta charset="utf-8">
+<!-- The page forbids itself to contact any server. The browser enforces it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; worker-src blob:; child-src blob:">
+<title>Understudy chess</title>
+<meta name="claude:search" content="A chess game with a paper-theatre look and an AI that learns from the games it plays. Play against the AI at a chosen Elo rating, in an engine's style or a person's, play a friend on the same screen, or watch two AIs play each other. The sky behind the board turns to day or night as White or Black gets ahead. Games export as PGN, and what the AI has learned saves to a file.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23C8203B'/%3E%3Cg transform='translate(3 6)' stroke='%23231A3D' stroke-width='5' stroke-linejoin='round'%3E%3Cpath d='M50 17C56 14 62 17 64 21 70 20 76 26 76 31 82 33 85 41 82 46 87 51 86 60 81 62L74 62C75 42 66 25 50 17Z' fill='%23FFB52E'/%3E%3Cpath d='M33 81C32 66 45 59 47 47 41 52 34 55 27 58 20 59 15 51 19 45 26 36 31 30 36 22L37 9 47 18C66 18 80 36 78 58 77 69 73 75 72 81Z' fill='%23fff'/%3E%3C/g%3E%3Ccircle cx='44' cy='39' r='4' fill='%23231A3D'/%3E%3C/svg%3E">
+<meta name="description" content="A chess game with a paper-theatre look and an AI that learns from the games it plays. Play the AI, play a friend, or watch two AIs. Works offline.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/*FONTS*/
+/*CSS*/
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+<svg class="sky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<rect width="1600" height="1000" fill="var(--s1)"/>
+<path fill="var(--s2)" d="M0 300 C140 250 260 330 430 290 C610 245 700 330 880 290 C1050 250 1180 330 1330 285 C1450 250 1530 290 1600 270 V1000 H0Z"/>
+<path fill="var(--s3)" d="M0 470 C180 520 300 430 500 470 C680 505 800 440 980 480 C1180 520 1300 440 1600 490 V1000 H0Z"/>
+<path fill="var(--s4)" d="M0 650 C200 610 360 670 560 640 C800 605 940 680 1160 640 C1340 610 1480 655 1600 630 V1000 H0Z"/>
+<g class="stars" fill="#fff" id="stars"></g>
+</svg>
+<div class="rod" id="sun"><svg viewBox="0 0 150 150"><g id="rays"></g><circle cx="75" cy="75" r="42" fill="#FFB52E" stroke="#fff" stroke-width="6"/><circle cx="75" cy="75" r="42" fill="#FFB52E" stroke="#231A3D" stroke-width="2.5"/><path d="M84 35 A42 42 0 0 1 84 116 C104 92 104 60 84 35Z" fill="#F0932B"/><path d="M56 70 q6 -7 12 0 M82 70 q6 -7 12 0 M60 88 q15 13 30 0" fill="none" stroke="#231A3D" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+<div class="rod" id="moon"><svg viewBox="0 0 150 150"><path d="M92 28 A50 50 0 1 0 122 92 A40 40 0 0 1 92 28Z" fill="#F4F0FF" stroke="#fff" stroke-width="11" stroke-linejoin="round"/><path d="M92 28 A50 50 0 1 0 122 92 A40 40 0 0 1 92 28Z" fill="#F4F0FF" stroke="#231A3D" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 74 q6 6 12 0 M60 98 q9 5 16 -3" fill="none" stroke="#231A3D" stroke-width="3.5" stroke-linecap="round"/><circle cx="52" cy="50" r="5" fill="#D5CCEC"/><circle cx="82" cy="112" r="6" fill="#D5CCEC"/></svg></div>
+<svg class="sky" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice">
+<g class="drift"><path d="M214 -20 V150 M330 -20 V150" stroke="#fff" stroke-width="2.5" opacity=".7"/><path fill="var(--cloud)" stroke="#fff" stroke-width="6" d="M150 210 q-32 -4 -24 -32 q8 -22 34 -16 q6 -36 46 -32 q26 2 34 24 q32 -14 54 10 q42 -10 46 24 q0 22 -28 22Z"/></g>
+<g class="drift b"><path d="M1306 -20 V110 M1440 -20 V110" stroke="#fff" stroke-width="2.5" opacity=".7"/><path fill="var(--cloud)" stroke="#fff" stroke-width="6" d="M1240 172 q-30 -6 -20 -32 q12 -20 36 -12 q10 -32 46 -26 q30 4 36 28 q40 -20 62 12 q46 -8 44 20 q-4 14 -28 12Z"/></g>
+<g class="drift"><path d="M790 -20 V70" stroke="#fff" stroke-width="2.5" opacity=".7"/><path fill="var(--cloud)" stroke="#fff" stroke-width="5" d="M720 128 q-26 -4 -18 -26 q10 -16 30 -10 q10 -26 40 -20 q24 4 28 22 q32 -12 46 12 q26 0 22 20Z"/></g>
+</svg>
+<svg class="hills" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMax slice">
+<path fill="var(--h1)" stroke="#fff" stroke-width="5" d="M-10 330 C90 240 180 230 270 290 C340 335 400 300 470 250 C590 170 700 250 800 290 C940 340 1010 220 1130 220 C1260 220 1320 320 1420 290 C1500 265 1560 240 1610 260 V640 H-10Z"/>
+<g fill="var(--h1)" stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M104 262 V150 H90 V120 H104 V132 H118 V120 H132 V132 H146 V120 H160 V150 H148 V196 H196 V96 L224 40 L252 96 V196 H288 V168 H278 V142 H290 V152 H304 V142 H318 V152 H332 V142 H344 V168 H334 V300 H104Z"/><path d="M224 40 V14 l30 10 l-30 10" fill="#C8203B"/><path d="M1404 300 V176 H1392 V148 H1406 V158 H1420 V148 H1434 V158 H1448 V148 H1460 V176 H1450 V300Z"/><path d="M1427 148 V112 l28 9 l-28 9" fill="#FFB52E"/></g>
+<g fill="#FFD777"><rect x="118" y="170" width="13" height="22" rx="6"/><rect x="216" y="116" width="15" height="26" rx="7"/><rect x="304" y="190" width="13" height="22" rx="6"/><rect x="1420" y="194" width="13" height="22" rx="6"/></g>
+<path fill="var(--h2)" stroke="#fff" stroke-width="5" d="M-10 420 C120 330 260 400 380 390 C520 378 600 440 760 420 C940 396 1040 350 1200 390 C1340 424 1480 330 1610 380 V640 H-10Z"/>
+<g fill="var(--h3)" stroke="#fff" stroke-width="4" stroke-linejoin="round"><path d="M60 480 L92 360 L124 480Z M110 500 L150 350 L190 500Z M1440 480 L1480 330 L1520 480Z M1390 500 L1420 390 L1450 500Z M1510 500 L1546 380 L1582 500Z M1240 490 L1266 400 L1292 490Z M330 500 L356 410 L382 500Z"/></g>
+<path fill="var(--h3)" stroke="#fff" stroke-width="5" d="M-10 500 C160 450 330 500 520 480 C760 456 900 510 1100 482 C1300 456 1460 500 1610 470 V640 H-10Z"/>
+<path fill="var(--floor)" stroke="#fff" stroke-width="5" d="M-10 560 H1610 V640 H-10Z"/><g id="lamps"></g>
+</svg>
+</div>
+<div class="cur l" aria-hidden="true"></div><div class="cur r" aria-hidden="true"></div>
+<svg class="valance" width="100%" height="40" aria-hidden="true"><defs><pattern id="val" width="74" height="40" patternUnits="userSpaceOnUse"><path d="M0 0 H74 V20 C74 42 0 42 0 20Z" fill="#fff"/><path d="M0 0 H74 V16 C74 38 0 38 0 16Z" fill="#FFB52E"/><path d="M0 0 H74 V11 C74 32 0 32 0 11Z" fill="#C8203B"/><path d="M37 0 V27 C62 27 74 22 74 11 V0Z" fill="#A9162F"/></pattern></defs><rect width="100%" height="40" fill="url(#val)"/></svg>
+
+<main class="house" id="house">
+<div class="stagecol" id="stagecol">
+ <div class="seat" id="seatTop"><div class="bust" id="bustTop"></div><div class="seatmain"><div class="bubble" id="bubble" role="status"></div><div class="seatrow"><div class="plate" id="plateTop"></div><div class="taken" id="takenTop"></div></div></div></div>
+ <div class="boardwrap" id="board" tabindex="0" role="application" aria-label="Chess board. Arrow keys move the cursor, Enter picks up and puts down a piece, Escape cancels."><canvas id="cv"></canvas><div id="overlay"></div></div>
+ <div class="seat bottom" id="seatBottom"><div class="bust" id="bustBottom" hidden></div><div class="seatmain"><div class="plate" id="plateBottom"></div><div class="taken" id="takenBottom"></div></div></div>
+ <div class="timebar"><canvas id="strip" title="How the game has gone. Select a move to look back." aria-hidden="true"></canvas></div>
+</div>
+<div class="panel" id="panel">
+ <header class="head"><h1>Understudy</h1><button class="icon" id="bSound" aria-pressed="true" aria-label="Sound" title="Sound"></button></header>
+ <div class="tabs" role="tablist" aria-label="Panels"><button role="tab" id="tabPlay" aria-controls="pPlay" aria-selected="true">Play</button><button role="tab" id="tabTrain" aria-controls="pTrain" aria-selected="false">Learning</button><button role="tab" id="tabSet" aria-controls="pSet" aria-selected="false">Settings</button></div>
+ <div class="body" id="pPlay" role="tabpanel" aria-labelledby="tabPlay">
+  <section id="setup"></section>
+  <section id="game" hidden>
+   <p class="now" id="now" role="status"></p><p class="note" id="opening"></p>
+   <div class="moves" id="moves"></div>
+   <div class="row sep" style="margin-top:12px" id="controls"></div>
+   <div id="watchbox" hidden><div class="field"><span class="lab">Speed</span><div class="seg" id="speed" role="group" aria-label="Speed"></div></div><label class="tick"><input type="checkbox" id="again"> Start the next game automatically</label><p class="note" id="series"></p></div>
+  </section>
+  <section id="guess" hidden><h2>Which side was the AI?</h2><p class="note">Look back through the game first if you like. The names appear after you guess.</p><div class="row" style="margin-top:10px"><button class="btn" data-guess="0">White</button><button class="btn" data-guess="1">Black</button></div></section>
+  <section id="share" hidden><h2>Save this game</h2><div class="row"><button class="btn" id="bPgn">Download PGN</button><button class="btn" id="bCopyPgn">Copy PGN</button><button class="btn" id="bCopyFen">Copy FEN</button></div></section>
+  <details id="opener"><summary>Open a game or position</summary><textarea id="paste" aria-label="PGN or FEN" placeholder="Paste a PGN game or a FEN position"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="bPaste">Open it</button><button class="btn" id="bPgnFile">Choose a PGN file</button></div><input type="file" id="pgnFile" accept=".pgn,.txt" hidden><div id="pasteMsg" role="status"></div></details>
+ </div>
+ <div class="body" id="pTrain" role="tabpanel" aria-labelledby="tabTrain" hidden>
+  <section><div class="big"><span class="elo" id="tElo"></span><p id="tSum"></p></div><div class="chart" id="chart"></div></section>
+  <section><h2>Self-improvement</h2><p class="note">It practises, two students study the games in different ways, and the better student challenges the current version. It takes over only if it clearly wins.</p>
+   <button class="btn go wide" id="bTrain" style="margin-top:12px">Start training</button>
+   <div id="live" hidden><ul class="steps" id="steps"><li>Practise</li><li>Study</li><li>Compare students</li><li>Challenge</li></ul><div class="minis" id="minis"></div><div class="bar" id="lbar"><i style="width:0"></i></div><div class="wdl" id="wdl" hidden></div><p class="note" id="liveText" role="status"></p></div>
+   <div id="lastCycle"></div></section>
+  <section><h2>What it has learned</h2><ul class="facts" id="facts"></ul></section>
+  <section><h3>Where it likes its pieces</h3><div class="pick" id="pick"></div><div class="heat" id="heat"></div><div class="heatkey"><span>avoids</span><i></i><span>likes</span></div><p class="note" id="heatNote" style="text-align:center;margin-top:6px"></p></section>
+  <section><h2>Learning file</h2><p class="note" id="fileState"></p><div class="row" style="margin-top:10px"><button class="btn" id="bSave">Save to file</button><button class="btn" id="bLoad">Load from file</button></div><input type="file" id="brainFile" accept=".json" hidden><div id="fileMsg" role="status"></div></section>
+  <section><h3>Versions</h3><div class="vers" id="vers"></div></section>
+  <details><summary>How it studies</summary><p class="note">These settings improve too. When the student using a changed setting wins, the change is kept.</p><ul class="facts" id="studyFacts"></ul></details>
+  <details><summary>Change the starting point</summary><p class="note" id="startNote"></p><div class="row" style="margin-top:10px"><button class="btn" id="bHead">Use the head start</button><button class="btn" id="bFresh">Start from scratch</button></div><div id="startMsg" role="status"></div></details>
+ </div>
+ <div class="body" id="pSet" role="tabpanel" aria-labelledby="tabSet" hidden>
+  <section id="sets"></section>
+  <section><h3>What the sky means</h3><p class="note">Daylight means White is ahead. Night means Black is ahead. Sunset means it is level. The strip under the board shows the same thing for every move.</p></section>
+  <section><h3>Keyboard</h3><p class="note">With the board selected, use the arrow keys and Enter to move. Elsewhere, the left and right arrows step through the game.</p></section>
+  <section><h3>About</h3><p class="note">Everything runs on this device and nothing is sent anywhere. The way it plays like a person was learned from public games in the Lichess open database (CC0). Typefaces: Caprasimo and Alegreya Sans, under the SIL Open Font License.</p><p class="note" style="margin-top:8px">Version /*VERSION*/</p></section>
+ </div>
+</div>
+</main>
+<canvas id="fx" hidden aria-hidden="true"></canvas>
+<div class="toast" id="toast" hidden></div>
+<div class="sr" id="say" aria-live="polite"></div>
+<script>
+/*JS*/
+</script>
+</body>
+</html>
+<!--
+The licence of the two typefaces embedded in this file:
+
+/*OFL*/
+-->

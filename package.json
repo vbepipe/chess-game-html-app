@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "description": "A chess game in one HTML file, with an AI that learns from every game it plays.",
-  "license": "UNLICENSED",
+  "author": "Vinayak Patel",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },

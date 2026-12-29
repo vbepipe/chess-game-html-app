@@ -24,14 +24,16 @@ function fontFace([family, weight, file]) {
 
 function build() {
   const script = [data(), ...PARTS.map(read)].join('\n');
-  const licence = read('src/fonts/OFL.txt').trim();
+  const licences = { LICENSE: read('LICENSE').trim(), OFL: read('src/fonts/OFL.txt').trim() };
   if (/<\/script/i.test(script)) throw new Error('The scripts contain "</script", which would end the script early.');
-  if (licence.includes('-->')) throw new Error('The licence text contains "-->", which would end the comment early.');
+  for (const text of Object.values(licences)) {
+    if (text.includes('-->')) throw new Error('A licence text contains "-->", which would end the comment early.');
+  }
   const inserts = {
     FONTS: FONTS.map(fontFace).join('\n'),
     CSS: read('src/style.css').trim(),
     JS: script.trim(),
-    OFL: licence,
+    ...licences,
     VERSION: JSON.parse(read('package.json')).version
   };
   let page = read('src/index.html');

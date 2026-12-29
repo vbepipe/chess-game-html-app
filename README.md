@@ -92,6 +92,6 @@ After a short wait, the game is at `https://<your-username>.github.io/<repositor
 
 ## Licence
 
-No licence has been chosen yet. Until the owner of this repository adds one, all rights are reserved: you can look at the code here, but not reuse it.
+[MIT](LICENSE). You may use, change, share and sell this game, as long as the copyright notice and the licence text stay with it. It comes without any warranty.
 
-The game contains two typefaces and statistics from public chess games that have their own terms. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists them.
+The two typefaces keep their own licence, the SIL Open Font License. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists everything that comes from others.

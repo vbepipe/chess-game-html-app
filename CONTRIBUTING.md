@@ -20,6 +20,10 @@ Open an issue and choose "An idea". Say what you would like to do that you can't
 6. Run `npm run build`, `npm run check` and `npm run test:browser`.
 7. Open a pull request, with the built `index.html` in it.
 
+## Licence of your changes
+
+This project is under the [MIT License](LICENSE). By opening a pull request, you agree that your change is published under the same licence. Only send what you wrote yourself, or what may be published under it.
+
 ## What fits this project
 
 - The game stays one file without libraries, and contacts no server.

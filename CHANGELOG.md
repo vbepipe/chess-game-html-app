@@ -13,4 +13,5 @@ First release.
 - Playing like an engine or like a person, and games that hide who is the AI
 - PGN and FEN, in and out
 - Paper theatre with a sky that shows who is ahead, worried pieces, a puppet that comments, and sounds
+- Published under the MIT License
 - Works offline from one file. A security policy in the page keeps it from contacting any server.

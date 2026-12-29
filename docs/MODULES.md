@@ -92,7 +92,7 @@ Knows the game and the page.
 
 | File | What it does |
 |---|---|
-| `src/index.html` | The page without its scripts and styles. The marks `/*FONTS*/`, `/*CSS*/`, `/*JS*/`, `/*OFL*/` and `/*VERSION*/` are replaced by the build. |
+| `src/index.html` | The page without its scripts and styles. The marks `/*FONTS*/`, `/*CSS*/`, `/*JS*/`, `/*LICENSE*/`, `/*OFL*/` and `/*VERSION*/` are replaced by the build. |
 | `src/style.css` | All styles. Colours are variables at the top. |
 | `src/fonts/` | Two typefaces, cut down to the characters that the page uses, and their licence |
 

@@ -103,6 +103,16 @@ test('version numbers agree', () => {
   assert.ok(file('CHANGELOG.md').includes(`## ${version}`), 'CHANGELOG.md describes this version');
 });
 
+test('the MIT licence is in the package and in the page', () => {
+  assert.equal(JSON.parse(file('package.json')).license, 'MIT');
+  assert.equal(JSON.parse(file('package-lock.json')).packages[''].license, 'MIT');
+  const licence = file('LICENSE').trim();
+  assert.match(licence, /^MIT License\n/);
+  assert.ok(page.includes(licence));
+  const [holder] = licence.match(/Copyright \(c\) .*/);
+  assert.ok(page.slice(0, 1000).includes(holder), 'the notice at the top of src/index.html names the same holder');
+});
+
 /* What the puppet can say. A missing key would leave it silent, a long line would not fit the speech bubble. */
 test('all lines of the puppet exist, are used and fit their bubble', () => {
   const text = read('src/show/lines.js');

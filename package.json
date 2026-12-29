@@ -1,0 +1,31 @@
+{
+  "name": "understudy-chess",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A chess game in one HTML file, with an AI that learns from every game it plays.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "watch": "node scripts/build.js --watch",
+    "format": "prettier --write --log-level warn . && eslint --fix . && prettier --write --log-level warn .",
+    "lint": "eslint . && prettier --check . && html-validate index.html && markdownlint-cli2",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:browser": "playwright test",
+    "test:soak": "node tests/soak.js",
+    "check": "npm run lint && node scripts/build.js --check && npm test",
+    "screenshots": "node tools/screenshots.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "axe-core": "4.14.1",
+    "chess.js": "1.4.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "html-validate": "11.30.0",
+    "markdownlint-cli2": "0.25.0",
+    "prettier": "3.10.3"
+  }
+}
